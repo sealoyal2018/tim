@@ -174,7 +174,9 @@ class _ChatViewState extends State<ChatView> {
 
       if (message.id != meId) {
         final avatarWidget = IconButton(
-          onPressed: () {},
+          onPressed: () {
+            GoRouter.of(context).push('/member_info');
+          },
           splashRadius: 1,
           padding: EdgeInsets.all(0),
           icon: Image.asset(message.avatar, width: 32, height: 32),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class FriendsView extends StatefulWidget {
   const FriendsView({super.key});
@@ -84,26 +85,20 @@ class _FriendsViewState extends State<FriendsView> {
         Container(
           color: Color(0xFF7287EA),
           height: 60,
-          padding: EdgeInsets.symmetric(horizontal: 16,vertical: 0),
+          padding: EdgeInsets.symmetric(horizontal: 16, vertical: 0),
           child: SizedBox(
-            height: 10,
             child: TextField(
               decoration: InputDecoration(
                 contentPadding: EdgeInsets.all(0),
-                visualDensity: VisualDensity.compact,
-                prefixIcon: Icon(
-                  Icons.search_rounded,
-                  color: Color(0xFFABB0BF),
-                ),
+                prefixIcon: Icon(Icons.search_rounded, color: Color(0xFFABB0BF)),
                 border: OutlineInputBorder(
                   borderSide: BorderSide.none,
-                  borderRadius: BorderRadius.circular(8.0),
-                  gapPadding: 0.0,
+                  borderRadius: BorderRadius.circular(8),
                 ),
                 fillColor: Color(0xFF6176D9),
                 filled: true,
                 hintText: 'Search',
-                hintStyle: TextStyle(fontSize: 17, color: Color(0xFFD3D9F4)),
+                hintStyle: TextStyle(fontSize: 15, color: Color(0xFFD3D9F4)),
               ),
             ),
           ),
@@ -113,7 +108,7 @@ class _FriendsViewState extends State<FriendsView> {
             itemCount: items.length,
             itemBuilder: (context, i) {
               final chat = items[i];
-              return _buildCallItem(context, chat);
+              return _buildFriendItem(context, chat);
             },
           ),
         ),
@@ -121,8 +116,11 @@ class _FriendsViewState extends State<FriendsView> {
     );
   }
 
-  Widget _buildCallItem(BuildContext context, Friend item) {
+  Widget _buildFriendItem(BuildContext context, Friend item) {
     return ListTile(
+      onTap: (){
+        GoRouter.of(context).push('/member_info');
+      },
       contentPadding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
       title: Text(
         item.name,
