@@ -124,8 +124,7 @@ class _ChatsViewState extends State<ChatsView> {
               child: chat.count > 0
                   ? Badge.count(
                       backgroundColor: Color(0xFF7287EA),
-                      count: chat.count,
-                      isLabelVisible: true,
+                      count: chat.count, 
                       smallSize: 10,
                       largeSize: 10,
                     )

@@ -116,7 +116,8 @@ class _ChatViewState extends State<ChatView> {
   }
 
   Widget _buildInputArea(BuildContext context) {
-    return SizedBox(
+    return Container(
+      padding: EdgeInsets.symmetric(horizontal: 8),
       child: Row(
         children: [
           IconButton(
@@ -161,151 +162,34 @@ class _ChatViewState extends State<ChatView> {
         ),
       );
     }
-    if (message is TextChatMessage) {
-      if (message.id == meId) {
-        return Container(
-          alignment: Alignment.centerRight,
-          constraints: BoxConstraints(minHeight: 40),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20.0),
-              color: Color(0xFFF0F1F5),
-            ),
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: Text(
-              message.text,
-              style: TextStyle(fontSize: 14, color: Color(0xFF262933)),
-            ),
-          ),
+
+    if (message is ChatMessage) {
+      final isMe = message.id == meId;
+      final alignment = isMe ? Alignment.centerRight : Alignment.centerLeft;
+      final mainAxisAlignment = isMe
+          ? MainAxisAlignment.end
+          : MainAxisAlignment.start;
+
+      final children = <Widget>[];
+
+      if (message.id != meId) {
+        final avatarWidget = IconButton(
+          onPressed: () {},
+          splashRadius: 1,
+          padding: EdgeInsets.all(0),
+          icon: Image.asset(message.avatar, width: 32, height: 32),
+          color: Color(0xFFEEF0FC),
         );
+        children.add(avatarWidget);
       }
+      children.add(_buildChatMessageContent(context, message, isMe));
       return Container(
-        alignment: Alignment.centerLeft,
+        alignment: alignment,
         constraints: BoxConstraints(minHeight: 40),
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.start,
+          mainAxisAlignment: mainAxisAlignment,
           crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Container(
-                color: Color(0xFFEEF0FC),
-                height: 32,
-                width: 32,
-                child: Image.asset(message.avatar),
-              ),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.0),
-                border: Border.all(color: Color(0xFFE8EAF3)),
-                color: Colors.transparent,
-              ),
-              constraints: BoxConstraints(maxWidth: 235),
-              padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-              child: Text(
-                message.text,
-                softWrap: true,
-                style: TextStyle(fontSize: 14, color: Color(0xFF262933)),
-              ),
-            ),
-          ],
-        ),
-      );
-    }
-
-    if (message is AudioChatMessage) {
-      if (message.id == meId) {
-        return Container(
-          alignment: Alignment.centerRight,
-          constraints: BoxConstraints(minHeight: 40),
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20.0),
-              border: Border.all(color: Color(0xFFE8EAF3)),
-              color: Colors.transparent,
-            ),
-            width: 235,
-            padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              spacing: 8,
-              children: [
-                LinearProgressIndicator(value: 10, color: Color(0xFF7287EA)),
-                Text(
-                  message.duration,
-                  softWrap: true,
-                  style: TextStyle(fontSize: 14, color: Color(0xFF8A8E9C)),
-                ),
-              ],
-            ),
-          ),
-        );
-      }
-      return Container(
-        alignment: Alignment.centerLeft,
-        height: 64,
-        child: Row(
-          spacing: 12,
-          mainAxisAlignment: MainAxisAlignment.start,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(20),
-              child: Container(
-                color: Color(0xFFEEF0FC),
-                height: 32,
-                width: 32,
-                child: Image.asset(message.avatar),
-              ),
-            ),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20.0),
-                border: Border.all(color: Color(0xFFE8EAF3)),
-                color: Colors.transparent,
-              ),
-              width: 235,
-              padding: EdgeInsets.symmetric(vertical: 8, horizontal: 16),
-              child: Row(
-                spacing: 8,
-                children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(20),
-                    child: Container(
-                      color: Color(0xFFEEF0FC),
-                      height: 40,
-                      width: 40,
-                      child: Image.asset('assets/images/mobile.png'),
-                    ),
-                  ),
-                  Expanded(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      spacing: 8,
-                      children: [
-                        LinearProgressIndicator(
-                          value: 10,
-                          color: Color(0xFF7287EA),
-                        ),
-                        Text(
-                          message.duration,
-                          softWrap: true,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: Color(0xFF8A8E9C),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ],
+          children: children,
         ),
       );
     }
@@ -323,6 +207,66 @@ class _ChatViewState extends State<ChatView> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildChatMessageContent(
+    BuildContext context,
+    Message message,
+    bool isMe,
+  ) {
+    Widget? child;
+    if (message is TextChatMessage) {
+      child = Text(
+        message.text,
+        softWrap: true,
+        style: TextStyle(fontSize: 14, color: Color(0xFF262933)),
+      );
+    }
+    if (message is AudioChatMessage) {
+      child = SizedBox(
+        child: Row(
+          spacing: 8,
+          mainAxisAlignment: MainAxisAlignment.start,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20),
+              child: Container(
+                color: Color(0xFFEEF0FC),
+                height: 40,
+                width: 40,
+                child: Image.asset('assets/images/mobile.png'),
+              ),
+            ),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                spacing: 8,
+                children: [
+                  LinearProgressIndicator(value: 10, color: Color(0xFF7287EA)),
+                  Text(
+                    message.duration,
+                    softWrap: true,
+                    style: TextStyle(fontSize: 14, color: Color(0xFF8A8E9C)),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20.0),
+        color: isMe ? Color(0xFFF0F1F5) : Color(0xFFFFFFFF),
+        border: BoxBorder.all(color: Color(0xFFF0F1F5)),
+      ),
+      constraints: BoxConstraints(maxWidth: 240),
+      padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+      child: child,
     );
   }
 }
