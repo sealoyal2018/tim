@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class CallsView extends StatefulWidget {
   const CallsView({super.key});
@@ -89,6 +90,9 @@ class _CallsViewState extends State<CallsView> {
         ? this.incoming
         : this._outcomeImg;
     return ListTile(
+      onTap: () {
+        GoRouter.of(context).push('/voice');
+      },
       contentPadding: EdgeInsets.symmetric(vertical: 4, horizontal: 8),
       title: Text(
         item.name,

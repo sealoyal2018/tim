@@ -51,7 +51,7 @@ class _ChatViewState extends State<ChatView> {
               final router = GoRouter.of(context);
               router.pop();
             },
-            icon: Icon(Icons.arrow_back_ios, color: Color(0xFFABB0BF)),
+            icon: Icon(Icons.arrow_back_ios_new, color: Color(0xFFABB0BF)),
           ),
           backgroundColor: Color(0xFFFFFFFF),
           title: SizedBox(
@@ -74,7 +74,9 @@ class _ChatViewState extends State<ChatView> {
           ),
           actions: [
             IconButton(
-              onPressed: () {},
+              onPressed: () {
+                GoRouter.of(context).push('/voice');
+              },
               icon: Image.asset('assets/images/mobile.png'),
               iconSize: 20,
               color: Color(0xFFABB0BF),
